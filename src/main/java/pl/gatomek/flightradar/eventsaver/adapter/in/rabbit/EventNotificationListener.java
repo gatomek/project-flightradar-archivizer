@@ -6,11 +6,11 @@ import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-import pl.gatomek.flightradar.eventsaver.adapter.in.rabbit.mapper.ToEventMapper;
+import pl.gatomek.flightradar.eventsaver.adapter.in.rabbit.mapper.LogMapper;
 import pl.gatomek.flightradar.eventsaver.adapter.in.rabbit.model.AircraftLog;
 import pl.gatomek.flightradar.eventsaver.adapter.in.rabbit.model.AircraftNotification;
-import pl.gatomek.flightradar.eventsaver.application.domain.model.Event;
-import pl.gatomek.flightradar.eventsaver.application.port.in.SaveEventUseCase;
+import pl.gatomek.flightradar.eventsaver.application.domain.model.Log;
+import pl.gatomek.flightradar.eventsaver.application.port.in.SaveLogUseCase;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.ByteArrayInputStream;
@@ -28,7 +28,7 @@ import java.util.zip.GZIPInputStream;
 public class EventNotificationListener {
     private static final String GZIP = "gzip";
     private static final String RADAR_EVENT = "RADAR_EVENT";
-    private final SaveEventUseCase saveEventUseCase;
+    private final SaveLogUseCase saveLogUseCase;
     private final ObjectMapper objectMapper;
 
     //todo: in case of error redirect message to dlq
@@ -42,8 +42,8 @@ public class EventNotificationListener {
             if (GZIP.equals(contentEncoding)) {
                 AircraftNotification an = fromGZip(message.getBody());
 
-                List<AircraftLog> logs = an.getAircraftLogs();
-                if (logs == null || logs.isEmpty()) {
+                List<AircraftLog> aLogs = an.getAircraftLogs();
+                if (aLogs == null || aLogs.isEmpty()) {
                     return;
                 }
 
@@ -53,11 +53,11 @@ public class EventNotificationListener {
 
                 //todo: move event list generation to mapper, no loop over logs in this method?
                 //todo: can a log have a dedicated time correction to common file of logs?
-                List<Event> events = logs.stream()
-                        .map(log -> ToEventMapper.INSTANCE.toEvent(log, timestamp))
+                List<Log> logs = aLogs.stream()
+                        .map(log -> LogMapper.INSTANCE.toLog(log, timestamp))
                         .toList();
 
-                saveEventUseCase.saveEvents(events);
+                saveLogUseCase.saveLogs(logs);
                 return;
             }
 

@@ -1,6 +1,5 @@
 <databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
-    <include file="classpath:db/changelog/logs/20260806_1200_TGL.xml"
-             relativeToChangelogFile="false"/>
+    <includeAll path="logs" relativeToChangelogFile="true"/>
 </databaseChangeLog>

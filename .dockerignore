@@ -3,4 +3,4 @@
 !ansible
 !env
 !target/
-!target/*.jar
+!target/radar-logsaver.jar
