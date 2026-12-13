@@ -1,25 +1,25 @@
 services:
-  eventsaver-setupdb:
-    container_name: ansible_eventsaver_setupdb
+  logsaver-setup-db:
+    container_name: ansible_logsaver_setu_pdb
     build:
       context: .
       dockerfile: Dockerfile.ansible
     command: ansible-playbook -i inventory.ini playbooks/setup-db.yml
-  eventsaver-allowaccessdb:
-    container_name: ansible_eventsaver_allowaccessdb
+  logsaver-allow-access-db:
+    container_name: ansible_logsaver_allow_access_db
     build:
       context: .
       dockerfile: Dockerfile.ansible
     command: ansible-playbook -i inventory.ini playbooks/allow-access-db.yml
-  eventsaver-forbidaccessdb:
-    container_name: ansible_eventsaver_forbidaccessdb
+  logsaver-forbid-access-db:
+    container_name: ansible_logsaver_forbid_access_db
     build:
       context: .
       dockerfile: Dockerfile.ansible
     command: ansible-playbook -i inventory.ini playbooks/forbid-access-db.yml
-  eventsaver-setup:
-    container_name: ansible_eventsaver_setup
+  logsaver-setup-app:
+    container_name: ansible_logsaver_setup_app
     build:
       context: .
       dockerfile: Dockerfile.ansible
-    command: ansible-playbook -i inventory.ini playbooks/setup.yml
+    command: ansible-playbook -i inventory.ini playbooks/setup-app.yml

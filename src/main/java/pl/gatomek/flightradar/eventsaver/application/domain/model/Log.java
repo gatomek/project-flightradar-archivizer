@@ -10,7 +10,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Event {
+public class Log {
     private Instant timestamp;
     private String icao;
     private String flight;

@@ -1,74 +1,74 @@
-package pl.gatomek.flightradar.eventsaver.adapter.out.eventdatabase.repo;
+package pl.gatomek.flightradar.eventsaver.adapter.out.log.repo;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import pl.gatomek.flightradar.eventsaver.adapter.out.eventdatabase.model.EventEntity;
+import pl.gatomek.flightradar.eventsaver.adapter.out.log.model.LogEntity;
 
 import java.time.Instant;
 import java.util.List;
 
 @Repository
-public interface EventRepository extends JpaRepository<EventEntity, Long> {
+public interface LogRepository extends JpaRepository<LogEntity, Long> {
 
     // @formatter:off
     @Query( """
-        select al from EventEntity al
+        select al from LogEntity al
         where al.icao = :icao and al.timestamp = :timestamp
         limit 1
         """
     )
     // @formatter:on
-    EventEntity findEventByIcaoAndTimestamp(@Param("icao") String icao, @Param("timestamp") Instant timestamp);
+    LogEntity findLogByIcaoAndTimestamp(@Param("icao") String icao, @Param("timestamp") Instant timestamp);
 
     // @formatter:off
     @Query( """
-        select al from EventEntity al
+        select al from LogEntity al
         where al.id < :logId and al.icao = :icao
         order by al.id desc limit 1
         """
     )
     // @formatter:on
-    EventEntity findPrevLog(@Param("logId") Long logId, @Param("icao") String icao);
+    LogEntity findPrevLog(@Param("logId") Long logId, @Param("icao") String icao);
 
     // @formatter:off
     @Query( """
-        select al from EventEntity al
+        select al from LogEntity al
         where al.icao = :icao
         order by al.id asc
         """
     )
     // @formatter:on
-    List<EventEntity> getAllLogsForIcao(@Param("icao") String icao);
+    List<LogEntity> getAllLogsForIcao(@Param("icao") String icao);
 
     // @formatter:off
     @Query( """
-        select al from EventEntity al
+        select al from LogEntity al
         where al.icao = :icao and al.id > :logId
         order by al.id asc
         """
     )
     // @formatter:on
-    List<EventEntity> getAllLogsForIcaoAfterLogId(@Param("icao") String icao, @Param("logId") Long logId);
+    List<LogEntity> getAllLogsForIcaoAfterLogId(@Param("icao") String icao, @Param("logId") Long logId);
 
     // @formatter:off
     @Query( """
-        select al from EventEntity al
+        select al from LogEntity al
         where al.icao = :icao and al.id >= :beginLogId
         order by al.id asc
         """
     )
     // @formatter:on
-    List<EventEntity> getLogsForIcao(@Param("icao") String icao, @Param("beginLogId") Long beginLogId);
+    List<LogEntity> getLogsForIcao(@Param("icao") String icao, @Param("beginLogId") Long beginLogId);
 
     // @formatter:off
     @Query( """
-        select al from EventEntity al
+        select al from LogEntity al
         where al.icao = :icao and al.id >= :beginLogId and al.id <= :endLogId
         order by al.id asc
         """
     )
     // @formatter:on
-    List<EventEntity> getLogsForIcao(@Param("icao") String icao, @Param("beginLogId") Long beginLogId, @Param("endLogId") Long endLogId);
+    List<LogEntity> getLogsForIcao(@Param("icao") String icao, @Param("beginLogId") Long beginLogId, @Param("endLogId") Long endLogId);
 }

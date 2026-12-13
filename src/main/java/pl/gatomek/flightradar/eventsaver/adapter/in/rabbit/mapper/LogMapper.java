@@ -6,18 +6,18 @@ import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.factory.Mappers;
 import pl.gatomek.flightradar.eventsaver.adapter.in.rabbit.model.AircraftLog;
-import pl.gatomek.flightradar.eventsaver.application.domain.model.Event;
+import pl.gatomek.flightradar.eventsaver.application.domain.model.Log;
 
 import java.time.Instant;
 
 @Mapper
-public interface ToEventMapper {
-    ToEventMapper INSTANCE = Mappers.getMapper(ToEventMapper.class);
+public interface LogMapper {
+    LogMapper INSTANCE = Mappers.getMapper(LogMapper.class);
 
-    Event toEvent(AircraftLog log, @Context Instant timestamp);
+    Log toLog(AircraftLog log, @Context Instant timestamp);
 
     @AfterMapping
-    default void applyTimestamp(@MappingTarget Event event, @Context Instant timestamp) {
-        event.setTimestamp(timestamp);
+    default void applyTimestamp(@MappingTarget Log log, @Context Instant timestamp) {
+        log.setTimestamp(timestamp);
     }
 }
