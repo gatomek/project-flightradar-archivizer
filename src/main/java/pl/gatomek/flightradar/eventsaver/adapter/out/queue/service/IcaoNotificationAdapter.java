@@ -6,7 +6,8 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import pl.gatomek.flightradar.eventsaver.application.port.out.IcaoNotificationPort;
 
-import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.StringJoiner;
 
 @RequiredArgsConstructor
 @Service
@@ -15,8 +16,10 @@ public class IcaoNotificationAdapter implements IcaoNotificationPort {
     private final Queue queue;
 
     @Override
-    public void notify(String icao) {
-        byte[] body = icao.getBytes(StandardCharsets.UTF_8);
-        rabbitTemplate.convertAndSend(queue.getName(), body);
+    public void notify(List<String> savedLogs) {
+        StringJoiner sj = new StringJoiner(",");
+        savedLogs.forEach(sj::add);
+        String notification = sj.toString();
+        rabbitTemplate.convertAndSend(queue.getName(), notification);
     }
 }

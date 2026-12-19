@@ -6,10 +6,10 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RabbitSenderConfig {
-    static final String QUEUE_NAME = "LOG_NOTIFICATION";
+    static final String OUTPUT_QUEUE_NAME = "LOGGER_TO_ANALYZER";
 
     @Bean
     Queue queue() {
-        return new Queue(QUEUE_NAME, true);
+        return new Queue(OUTPUT_QUEUE_NAME, true);
     }
 }
