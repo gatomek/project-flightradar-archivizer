@@ -41,6 +41,11 @@
             <column name="id"/>
         </createIndex>
 
+        <createIndex tableName="log" indexName="log_icao_timestamp_idx" schemaName="radar_eventsaver">
+            <column name="icao"/>
+            <column name="timestamp"/>
+        </createIndex>
+
         <setTableRemarks tableName="log" schemaName="radar_eventsaver" remarks="Log table" />
 
         <setColumnRemarks schemaName="radar_eventsaver" tableName="log" columnName="timestamp"  remarks="Log time" />

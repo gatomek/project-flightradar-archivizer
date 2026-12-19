@@ -19,8 +19,7 @@ public class LogAdapter implements PersistEventPort {
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public boolean persistSingleLog(Log log) {
-        LogEntity found = aircraftLogRepository.findLogByIcaoAndTimestamp(log.getIcao(), log.getTimestamp());
-        if (found != null) {
+        if (aircraftLogRepository.findFirstByIcaoAndTimestamp(log.getIcao(), log.getTimestamp()).isPresent()) {
             return false;
         }
 

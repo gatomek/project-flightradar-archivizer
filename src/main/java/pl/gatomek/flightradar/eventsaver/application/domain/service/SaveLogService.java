@@ -9,7 +9,9 @@ import pl.gatomek.flightradar.eventsaver.application.port.in.SaveLogUseCase;
 import pl.gatomek.flightradar.eventsaver.application.port.out.IcaoNotificationPort;
 import pl.gatomek.flightradar.eventsaver.application.port.out.PersistEventPort;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -20,10 +22,12 @@ public class SaveLogService implements SaveLogUseCase {
 
     @Override
     public void saveLogs(List<Log> aLogs) {
+        Set<String> savedLogs = HashSet.newHashSet(aLogs.size());
+
         for (Log aLog : aLogs) {
             try {
                 if (persistEventPort.persistSingleLog(aLog)) {
-                    icaoNotificationPort.notify(aLog.getIcao());
+                    savedLogs.add( aLog.getIcao());
                 }
             } catch (DataIntegrityViolationException ex) {
                 log.warn("Data Integrity Violation", ex);
@@ -31,5 +35,7 @@ public class SaveLogService implements SaveLogUseCase {
                 log.warn("General Exception", ex);
             }
         }
+
+        icaoNotificationPort.notify(savedLogs.stream().toList());
     }
 }
